@@ -1,29 +1,18 @@
-const nav = document.querySelector("nav");
-const links = [...nav.querySelectorAll("a")];
-const sections = [...document.querySelectorAll("section")];
-
-function updateNavigation() {
-  const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-  const current = atBottom ? sections.at(-1) :
-    sections.findLast(section => section.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 4) || sections[0];
-
-  for (const link of links) {
-    const active = link.hash === "#" + current.id;
-    if (active && !link.classList.contains("active")) {
-      nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    }
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+function showSection() {
+  if (location.hash) return;
+  const id = new URLSearchParams(location.search).get("section");
+  const target = document.getElementById(id);
+  if (target?.matches("article section, #screen")) {
+    if (id === "blender") target.querySelector("details").open = true;
+    target.scrollIntoView();
   }
 }
 
-window.addEventListener("scroll", updateNavigation, {passive: true});
-window.addEventListener("resize", updateNavigation);
-updateNavigation();
-document.querySelector("#copy")?.addEventListener("click", async () => {
-  const question = document.querySelector("#question");
-  const feedback = document.querySelector("[role=status]");
+showSection();
+
+async function copyText(event) {
+  const question = document.getElementById(event.currentTarget.dataset.copy);
+  const feedback = event.currentTarget.nextElementSibling;
   try {
     await navigator.clipboard.writeText(question.innerText);
     feedback.textContent = "已复制";
@@ -34,4 +23,8 @@ document.querySelector("#copy")?.addEventListener("click", async () => {
     window.getSelection().addRange(range);
     feedback.textContent = "已选中，请手动复制";
   }
-});
+}
+
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.addEventListener("click", copyText);
+}
