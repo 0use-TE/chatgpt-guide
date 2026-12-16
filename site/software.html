@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何让 AI 控制软件 · GPT 使用手册</title>
+<meta name="description" content="从 CLI、API、无障碍到 MCP、Skill 与 Computer Use，用 Word、Clash 和 ADB 讲清 AI 如何操作软件。">
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><i><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg></i>GPT 使用手册</a>
+<div class="tabs" role="navigation" aria-label="主导航"><a href="./">会员指南</a><a aria-current="page" href="software.html">使用教程</a></div>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT<svg aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div class="tag">AI TOOLS</div>
+<h1>如何让 AI 控制软件？</h1>
+<p>先找软件能直接执行的指令，最后再考虑让 AI 看屏幕、点鼠标。</p>
+<div class="art" aria-hidden="true"><b></b><b></b><b><em>✳</em></b></div>
+</div>
+<div class="layout">
+<nav aria-label="本页目录"><small>本页目录</small>
+<a href="#choose"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>怎么选</a>
+<a href="#direct"><svg aria-hidden="true"><use href="icons.svg#monitor"/></svg>指令与接口</a>
+<a href="#access"><svg aria-hidden="true"><use href="icons.svg#smartphone"/></svg>无障碍控制</a>
+<a href="#tools"><svg aria-hidden="true"><use href="icons.svg#orbit"/></svg>MCP 与 Skill</a>
+<a href="#screen"><svg aria-hidden="true"><use href="icons.svg#sun"/></svg>Computer Use</a>
+<a href="#prompt"><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg>提问模板</a>
+</nav>
+<article>
+<section id="choose">
+<h2>先看你想让 AI 做什么</h2>
+<p>比如，把 30 份 Word 文档转成 PDF。让 AI 逐个打开文件、点击「另存为」也能做，但用 Word 自带的导出接口，一段脚本就能逐份处理，还能列出失败的文件。</p>
+<p>AI 要实际动手，需要当前客户端提供相应工具，并获得你的授权。只有聊天功能时，可以先让它写出方案或脚本。</p>
+<dl>
+<dt>首选 · 指令与接口</dt><dd>直接告诉软件做什么。通常最快，适合批量操作，结果也容易核对。</dd>
+<dt>其次 · 无障碍</dt><dd>按名称找按钮和输入框，窗口挪了位置也能继续。前提是软件提供了控件信息。</dd>
+<dt>最后 · Computer Use</dt><dd>看截图、点鼠标、敲键盘。覆盖面广，但步骤多时更慢，也更费 Token。</dd>
+</dl>
+<p>有现成的 MCP 或 Skill？先看它底层用哪种方式执行。<a href="#tools">了解两者的区别 ↓</a></p>
+<a href="#prompt">直接复制提问模板 ↓</a>
+</section>
+<section id="direct">
+<h2>优先找软件自带的指令或接口</h2>
+<p><strong>CLI（命令行）</strong>让软件接收文字指令。比如用 Git 查看项目里哪些文件有变化，AI 运行 <code>git status</code> 就能读到结果，无需打开图形界面。</p>
+<p><strong>API（程序接口）</strong>允许程序直接交换数据。比如使用 Mihomo 内核的 Clash 客户端，启用外部控制接口后，本地工具可以查询当前策略组和选中的节点。具体取决于客户端与内核支持的功能。</p>
+<p><strong>ADB（安卓调试桥）</strong>让电脑向已授权的安卓设备发送命令。例如查看设备列表、截屏、读取调试日志。它能操作设备，具体应用内部能做什么仍取决于应用和系统权限。</p>
+<p><strong>COM（Windows 自动化接口）</strong>让脚本直接操作桌面软件。比如 Windows 上安装了桌面版 Word，就可以通过 Word 对象打开文档、更新目录、导出 PDF。</p>
+<div class="refs"><a href="https://wiki.metacubex.one/en/config/general/">Mihomo 文档 ↗</a><a href="https://developer.android.com/tools/adb">ADB 文档 ↗</a><a href="https://learn.microsoft.com/en-us/office/vba/api/word.application">Word 对象 ↗</a></div>
+</section>
+<section id="access">
+<h2>没有指令时，试试无障碍控制</h2>
+<p>很多软件会把窗口里的按钮、文本框、菜单和选中状态告诉操作系统。AI 通过无障碍工具读取这些信息，就能按名称找到「导出」按钮，判断它能不能点，再执行操作。</p>
+<p>比如在 Windows 上，可以先用 UI Automation 检查工具能否读到「文件名」输入框和「保存」按钮。如果只读到一整块画布，里面的图标没有名字，就要换一种方式。</p>
+</section>
+<section id="tools">
+<h2>MCP 和 Skill 有什么区别？</h2>
+<p><strong>MCP 解决「能调用哪些工具」。</strong>支持 MCP 的客户端连接到一个工具服务后，可以获取工具名称、用途和所需参数。AI 选择工具、传入参数，服务执行操作并返回结果。</p>
+<p>比如社区开发者可以把 Word 的 COM 接口封装成「导出 PDF」工具。你说出文件名，AI 调用工具，服务再让 Word 完成导出。选用社区项目时，先看它支持的系统、软件版本、需要的权限以及文件是否会传到外部。</p>
+<p><strong>Skill 说明「这件事该怎么做」。</strong>它是一套可复用的操作说明，也可以附带脚本和模板。例如要求每次先检查文件、跳过同名 PDF、导出后核对页数，最后列出失败项。</p>
+<p>两者可以一起用。Skill 规定步骤，MCP 提供导出工具。已有可用的命令行时，Skill 也可以指导 AI 直接运行命令。</p>
+<div class="refs"><a href="https://modelcontextprotocol.io/docs/learn/server-concepts">MCP 文档 ↗</a><a href="https://agentskills.io/home">Agent Skills 文档 ↗</a></div>
+</section>
+<section id="screen">
+<h2>最后再用 Computer Use</h2>
+<p>当软件没有可用接口，无障碍工具也读不到目标控件时，可以让支持电脑操作的 AI 看截图，判断下一步点哪里，操作后再看新截图，直到核对结果。</p>
+<p>这种方式适合只有图形界面的老软件、需要辨认图标的页面，或偶尔才做一次的操作。每一步都可能需要重新识别画面，所以通常更慢、消耗更多 Token。弹窗遮挡、界面变化和系统权限也可能让任务中断。</p>
+<p>如果只有最后一步必须点击，前面的批量处理仍然交给脚本。<a href="https://developers.openai.com/api/docs/guides/tools-computer-use/">Computer Use 文档 ↗</a></p>
+</section>
+<section id="prompt">
+<h2>不确定怎么选？直接问 AI</h2>
+<p>复制下面这段话，把方括号里的内容换成你的情况。</p>
+<div class="template">
+<p id="question">我用的是【操作系统和版本】，想让 AI 控制【软件名称和版本】，完成【具体任务、数量和预期结果】。
+
+请先查官方文档，确认这个版本实际支持哪些方式。优先考虑 CLI、API 或系统接口（如 COM、ADB），再考虑无障碍控制，最后考虑看图操作的 Computer Use。
+
+有没有合适的官方或社区 MCP、Skill？请说明它们底层怎么操作软件、需要什么权限，并给出可核实的来源。
+
+结合速度、稳定性、Token 消耗和配置难度，推荐一个首选方案和一个备用方案。告诉我当前环境能直接做什么，还缺什么。先给我一个能验证结果的小测试。如果信息不够，先问我。</p>
+<button type="button" id="copy">复制提示词</button> <span role="status"></span>
+</div>
+</section>
+</article></div>
+</main></body></html>
