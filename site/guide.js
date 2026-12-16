@@ -49,8 +49,16 @@ function showSection() {
   }
 }
 
-showSection();
 let lastY = window.scrollY;
+function restoreSection() {
+  showSection();
+  lastY = window.scrollY;
+}
+if (window.integrationsReady) {
+  window.integrationsReady.then(restoreSection);
+} else {
+  restoreSection();
+}
 function syncSection() {
   if (window.scrollY === lastY) return;
   lastY = window.scrollY;

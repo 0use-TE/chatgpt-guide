@@ -8,8 +8,9 @@
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
 <meta name="color-scheme" content="light dark">
 <script src="theme.js?v=2"></script>
-<link rel="stylesheet" href="style.css?v=14">
-<script src="guide.js?v=9" defer></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="integrations.js?v=5" defer></script>
+<script src="guide.js?v=10" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
@@ -45,34 +46,27 @@
 </div>
 </section>
 <section id="direct">
-<h2>常用场景怎么做？</h2>
-<details>
-<summary><span>办公文档<small>合并表格、整理账单、处理 PDF</small></span><svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
-<dl>
-<dt>合并每月报表</dt><dd>用 Excel Power Query 合并文件夹里的同格式表格，新增月份后刷新即可。</dd>
-<dt>核对两份账单</dt><dd>用 Excel 的 XLOOKUP 按订单号查找对应金额，标出差额和漏单。</dd>
-<dt>批量生成通知书</dt><dd>用 Word 邮件合并，把 Excel 里的姓名、日期和金额填进同一份模板。</dd>
-<dt>合并或拆分 PDF</dt><dd>用 qpdf 按指定顺序合并合同和附件，或单独提取签字页。</dd>
-</dl>
-</details>
-<details>
-<summary><span>文件与照片<small>批量改名、分类归档、压缩图片</small></span><svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
-<dl>
-<dt>批量改文件名</dt><dd>用 PowerShell 按「项目名 + 日期 + 序号」改名，先预览新旧名称。</dd>
-<dt>整理下载文件夹</dt><dd>用 Python 按文件类型和月份归档，遇到同名文件保留两份。</dd>
-<dt>按拍摄日期整理照片</dt><dd>用 ExifTool 读取拍摄时间，按年月分文件夹，缺日期的单独存放。</dd>
-<dt>统一商品图尺寸</dt><dd>用 ImageMagick 等比缩放、补白，批量输出 1200 × 1200 的图片。</dd>
-</dl>
-</details>
-<details>
-<summary><span>音视频与日程<small>压缩视频、会议转写、整理日程</small></span><svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
-<dl>
-<dt>压缩视频方便发送</dt><dd>用 FFmpeg 降低视频码率，另存为体积更小的 MP4。</dd>
-<dt>给视频加字幕</dt><dd>用 Whisper 从人声生成 SRT 字幕，校对后用 FFmpeg 合入视频。</dd>
-<dt>整理会议纪要</dt><dd>用 Whisper 把录音转成文字，再让 AI 提取结论、负责人和截止日期。</dd>
-<dt>批量添加日程</dt><dd>让 AI 把课程表生成 ICS 日历文件，核对时间后一次导入日历。</dd>
-</dl>
-</details>
+<h2>常用软件怎么接入？</h2>
+<div class="filters">
+<input type="search" id="search" aria-label="搜索软件、接口或技术栈" placeholder="搜索软件、专业、接口或技术栈">
+<span id="count" role="status"></span>
+</div>
+<div class="integration-list">
+<table aria-label="软件接入方式">
+<thead><tr><th scope="col">软件</th><th scope="col">接入方式</th><th scope="col">技术栈</th></tr></thead>
+<tbody id="integrations"></tbody>
+</table>
+</div>
+<p id="empty" hidden>没找到匹配项，请换个关键词。</p>
+<div class="skill-box">
+<div><strong>让 AI 帮你选接入方式</strong>
+<p>复制给 AI，让它联网查表。离线使用可下载 SKILL.md。</p></div>
+<button type="button" id="copy-skill" disabled>复制 Skill 给 AI</button>
+<a href="skills/software-integration/SKILL.md" download>下载 SKILL.md</a>
+<span role="status" id="skill-status"></span>
+<textarea id="skill-text" aria-label="手动复制 Skill" readonly hidden></textarea>
+</div>
+<a class="directory-link" href="integrations.html">查看常用软件接入方式大全 →</a>
 </section>
 <section id="access">
 <h2>没有接口怎么办？</h2>

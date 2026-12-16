@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常用软件接入方式大全 · GPT 使用手册</title>
+<meta name="description" content="按软件、接口和语言查找 AI 控制软件的技术栈及接入条件。">
+<link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="integrations.js?v=5" defer></script>
+<script src="guide.js?v=10" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><i><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg></i>GPT 使用手册</a>
+<div class="tabs" role="navigation" aria-label="主导航"><a href="./"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>会员指南</a><a aria-current="page" href="software.html"><svg aria-hidden="true"><use href="icons.svg#monitor"/></svg>使用教程</a></div>
+<div class="actions">
+<button type="button" class="appearance" aria-label="切换明暗主题">
+<svg aria-hidden="true" class="sun"><use href="icons.svg#sun"/></svg>
+<svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+</button>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT<svg aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+</div></div></header>
+<main class="wrap">
+<nav class="tutorials" aria-label="教程分类">
+<a href="software.html" aria-current="page">控制软件</a>
+<a href="develop.html">开发软件</a>
+<a href="video.html">生成视频</a>
+</nav>
+<div class="directory">
+<a href="software.html?section=direct">← 返回控制软件</a>
+<h1>常用软件接入方式大全</h1>
+<div class="filters">
+<input type="search" id="search" aria-label="搜索软件、接口或技术栈" placeholder="搜索软件、专业、接口或技术栈">
+<select id="category" aria-label="软件分类"><option value="">全部分类</option></select>
+<span id="count" role="status"></span>
+</div>
+<div class="integration-list">
+<table aria-label="软件接入方式">
+<thead><tr><th scope="col">软件</th><th scope="col">接入方式</th><th scope="col">技术栈</th><th scope="col">怎么连接</th></tr></thead>
+<tbody id="integrations"></tbody>
+</table>
+</div>
+<p id="empty" hidden>没找到匹配项，请换个关键词或选择全部分类。</p>
+
+</div>
+</main></body></html>

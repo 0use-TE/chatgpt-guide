@@ -115,9 +115,6 @@ button:hover {background:#2342a7}
 }
 section+section {scroll-margin-top:-20px}
 
-#direct small {display:block;font-size:14px;font-weight:400;color:var(--muted)}
-#direct dl {margin:0 0 14px}
-#direct summary {gap:12px}
 
 #blender h3 {font-size:19px;line-height:1.5;margin:24px 0 8px}
 #blender pre {white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px;font-size:14px}
@@ -159,3 +156,42 @@ section+section {scroll-margin-top:-20px}
   .actions a svg {display:none}
   .brand {gap:6px}
 }
+
+.directory {padding:26px 0 48px}
+.directory h1 {font-size:clamp(24px,4vw,38px);margin:18px 0 24px}
+.filters {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters input,.filters select {font:inherit;color:var(--ink);background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.filters input {width:min(100%,420px)}
+#count {color:var(--muted);margin-left:auto}
+.integration-list {margin:16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.integration-list table {width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+.integration-list th,.integration-list td {padding:13px 16px;overflow-wrap:anywhere}
+.integration-list thead {background:var(--panel);color:var(--muted)}
+.integration-list tbody tr {border-top:1px solid var(--line)}
+.integration-list tbody tr:hover {background:var(--panel)}
+.integration-list td {color:var(--text)}
+.integration-list td:nth-child(2) {color:var(--accent);font-weight:600}
+.directory th:last-child {width:38%}
+.directory-link {padding:3px 0 8px}
+@media(max-width:700px){
+  .integration-list table {table-layout:fixed;font-size:13px}
+  .integration-list th,.integration-list td {padding:11px 7px;line-height:1.55}
+  .directory table,.directory tbody {display:block}
+  .directory thead {display:none}
+  .directory tbody tr {display:grid;grid-template-columns:1fr 1fr;padding:10px 6px}
+  .directory tbody tr:first-child {border-top:none}
+  .directory tbody th,.directory td:last-child {grid-column:1/-1}
+  .directory tbody th {font-size:16px}
+  .directory tbody th,.directory td {padding:4px 8px}
+  .directory td:nth-child(2)::before,.directory td:nth-child(3)::before {display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  .directory td:nth-child(2)::before {content:"接入方式"}
+  .directory td:nth-child(3)::before {content:"技术栈"}
+}
+
+.skill-box {display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:18px;background:var(--panel);border-radius:14px;margin:16px 0}
+.skill-box div {flex:1 1 320px}
+.skill-box p {font-size:14px;margin:2px 0 0}
+.skill-box a,.skill-box button {font-size:14px}
+.skill-box button:disabled {opacity:.55}
+#skill-status:not(:empty),#skill-text {width:100%}
+#skill-status:empty {display:none}
