@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 生成视频 · GPT 使用手册</title>
+<meta name="description" content="把参考视频发给 GPT-6.3 Astra，拆解画面和节奏，用自己的素材制作新视频。">
+<link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script src="guide.js?v=9" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><i><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg></i>GPT 使用手册</a>
+<div class="tabs" role="navigation" aria-label="主导航"><a href="./"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>会员指南</a><a aria-current="page" href="software.html"><svg aria-hidden="true"><use href="icons.svg#monitor"/></svg>使用教程</a></div>
+<div class="actions">
+<button type="button" class="appearance" aria-label="切换明暗主题">
+<svg aria-hidden="true" class="sun"><use href="icons.svg#sun"/></svg>
+<svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+</button>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT<svg aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+</div></div></header>
+<main class="wrap">
+<nav class="tutorials" aria-label="教程分类">
+<a href="software.html">控制软件</a>
+<a href="develop.html">开发软件</a>
+<a href="video.html" aria-current="page">生成视频</a>
+</nav>
+<div class="hero">
+<h1>如何用 AI 生成视频？</h1>
+<p>说不清想要的效果？直接把喜欢的视频发给 GPT-6.3 Astra。</p>
+<a class="jump" href="?section=reference">查看参考视频提示词 ↓</a>
+<div class="art" aria-hidden="true"><b></b><b></b><b><em>✳</em></b></div>
+</div>
+<article>
+<section id="reference">
+<h2>有参考视频，直接发给 Astra</h2>
+<p>打开 <strong>Work 或 Codex</strong>，选择 <strong>GPT-6.3 Astra</strong>。它支持原生视频理解，可以看画面、拆镜头、分析节奏。</p>
+<p>上传你有权分享的视频文件。有自己的产品图、照片或文案，也一起发过去。</p>
+<div class="template">
+<p id="reference-text">我想做一条类似的视频，主题换成【你的主题】。我最喜欢原片【第几秒到第几秒】的效果。请先看视频，告诉我这段的镜头怎么动、哪里切换、字幕怎么出现。
+
+保留这种节奏，用我自己的素材重新设计一条【15 秒竖屏】视频。先给我分镜和每个镜头的生成提示词，缺什么素材直接问我。</p>
+<button type="button" data-copy="reference-text">复制提示词</button> <span role="status"></span>
+</div>
+<details>
+<summary>视频传不上去怎么办？<svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
+<p>用 MP4 或 WebM 文件，单个文件最多 512 MB。太大就先剪出想参考的片段。退出临时聊天，确认当前入口支持 Astra 视频分析。</p>
+<a href="https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding" target="_blank" rel="noopener">官方视频上传说明 ↗</a>
+</details>
+</section>
+<section id="idea">
+<h2>没有参考视频，怎么描述？</h2>
+<p>说清楚<strong>拍什么、怎么动、想要什么感觉</strong>。比如拍一杯冰咖啡，先拍冰块，再拉远看到整杯，画面清爽明亮。</p>
+<div class="template">
+<p id="idea-text">帮我做一条 10 秒的竖屏冰咖啡宣传视频。开头特写冰块落进玻璃杯，接着拍牛奶在咖啡里散开，最后镜头慢慢拉远，露出整杯咖啡。用清晨的自然光，画面干净，结尾留两秒放店名。请按这个节奏写出能直接用于视频生成的提示词。</p>
+<button type="button" data-copy="idea-text">复制提示词</button> <span role="status"></span>
+</div>
+</section>
+<section id="generate">
+<h2>怎么拿到成片？</h2>
+<p>Astra 负责看懂参考视频、设计分镜。生成画面和导出文件要用到视频工具。</p>
+<p><strong>当前对话能调用视频工具</strong>，确认分镜后继续发下面这句话。</p>
+<div class="template">
+<p id="generate-text">按刚才的分镜，先生成第一个镜头给我确认。确认后再做剩下的镜头，保持主体外观、光线和色调一致。能合成的话，请导出 MP4。</p>
+<button type="button" data-copy="generate-text">复制提示词</button> <span role="status"></span>
+</div>
+<p><strong>只有文字回复</strong>，把每个镜头的提示词和对应素材放进你使用的视频生成工具，逐段生成，再按分镜顺序剪到一起。</p>
+</section>
+<section id="revise">
+<h2>效果不对，怎么改？</h2>
+<p>把生成结果发回给 Astra，指出具体时间和要改的地方。</p>
+<div class="template">
+<p id="revise-text">请对比参考视频和这版成片。第 3 到 5 秒镜头拉得太快，帮我改成缓慢拉远。保留主体、光线和其他镜头，只重写这一段的生成提示词。</p>
+<button type="button" data-copy="revise-text">复制提示词</button> <span role="status"></span>
+</div>
+</section>
+</article>
+</main></body></html>

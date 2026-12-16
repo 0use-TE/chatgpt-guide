@@ -4,55 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>用 AI 开发软件 · GPT 使用手册</title>
-<meta name="description" content="用记账工具对比网页、Web 客户端和原生客户端，选择适合自己的开发方式。">
+<meta name="description" content="从一个 HTML 小工具开始，了解网页与客户端的区别、Node.js 的用途，以及怎样让 AI 带你打包安装。">
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
-<link rel="stylesheet" href="style.css?v=11">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=14">
 <script src="guide.js?v=9" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><i><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg></i>GPT 使用手册</a>
 <div class="tabs" role="navigation" aria-label="主导航"><a href="./"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>会员指南</a><a aria-current="page" href="software.html"><svg aria-hidden="true"><use href="icons.svg#monitor"/></svg>使用教程</a></div>
+<div class="actions">
+<button type="button" class="appearance" aria-label="切换明暗主题">
+<svg aria-hidden="true" class="sun"><use href="icons.svg#sun"/></svg>
+<svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+</button>
 <a href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT<svg aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
-</div></header>
+</div></div></header>
 <main class="wrap">
 <nav class="tutorials" aria-label="教程分类">
 <a href="software.html">控制软件</a>
 <a href="develop.html" aria-current="page">开发软件</a>
+<a href="video.html">生成视频</a>
 </nav>
 <div class="hero">
 <h1>如何用 AI 开发软件？</h1>
-<p>先想清楚谁会用、在哪用、需不需要安装。</p>
-<a class="jump" href="?section=brief">复制开发需求模板 ↓</a>
+<p>先看你想怎么用，再让 AI 选开发方式。</p>
+<a class="jump" href="?section=web">试做一个小工具 ↓</a>
 <div class="art" aria-hidden="true"><b></b><b></b><b><em>✳</em></b></div>
 </div>
 <article>
 <section id="types">
-<h2>同样做一个记账工具，选哪种？</h2>
+<h2>网页和客户端有什么区别？</h2>
+<p><strong>网页用浏览器打开，客户端通常要安装。</strong>客户端也能用网页技术开发。拿 AA 分账工具举例：</p>
 <div class="methods">
-<a href="?section=web"><span>发个链接就能用</span><b>Web 网页</b><p>朋友用手机打开网址，随手记一笔。</p></a>
-<a href="?section=desktop"><span>装到电脑上</span><b>Web 客户端</b><p>用网页技术做界面，打包成桌面应用，导入本地账单。</p></a>
-<a href="?section=native"><span>深度接入系统</span><b>原生客户端</b><p>做一个手机桌面小组件，点一下就能记账。</p></a>
+<a href="?section=web"><span>发给朋友，点开就用</span><b>Web 网页</b><p>打开链接，输入金额和人数就能算。自己用时，双击一个 HTML 文件也行。</p></a>
+<a href="?section=desktop"><span>已有网页，想装到电脑上</span><b>Web 客户端</b><p>复用分账网页，用 Electron 或 Tauri 打包成桌面应用，按快捷键就能调出。</p></a>
+<a href="?section=native"><span>想用手机系统功能</span><b>原生客户端</b><p>用系统提供的开发工具做应用，比如在安卓桌面放一个记账小组件。</p></a>
 </div>
+<details>
+<summary>单个 HTML、Node.js、部署、后端和数据库又有什么区别？<svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
+<dl>
+<dt>单个 HTML</dt><dd>界面和计算逻辑都放在一个文件里，浏览器就能运行。</dd>
+<dt>Node.js</dt><dd>让电脑在浏览器外运行 JavaScript，可以启动开发工具，也可以运行后端。</dd>
+<dt>部署</dt><dd>把做好的分账工具发布到网上，朋友才能通过网址访问。</dd>
+<dt>后端</dt><dd>处理请求，比如检查你有没有权限修改这笔账。</dd>
+<dt>数据库</dt><dd>保存账单，比如谁付了钱、付了多少。</dd>
+</dl>
+</details>
 </section>
 <section id="web">
-<h2>Web 网页</h2>
-<p>用浏览器打开，更新时只需重新发布网站。适合表单、查询工具和管理后台。第一次做软件，建议先用网页验证想法。</p>
+<h2>做个小工具，一个 HTML 就够了</h2>
+<p>把下面的话发给 AI，下载生成的 <code>index.html</code>，双击用浏览器打开。如果只收到代码，用纯文本编辑器保存为 <code>index.html</code>，留意文件名末尾有没有多出 <code>.txt</code>。</p>
+<div class="template">
+<p id="question">帮我做一个 AA 分账计算器。输入总金额和人数，列出每个人该付多少钱。金额精确到分，余下的几分钱依次分给前几个人。人数必须是正整数。
+
+把样式和脚本都写进一个 index.html，离线双击就能用。请给我完整文件。</p>
+<button type="button" data-copy="question">复制提示词</button> <span role="status"></span>
+</div>
+<p><strong>试一笔：</strong>100 元分给 3 人，应显示 33.34、33.33、33.33 元，合计正好 100 元。</p>
+</section>
+<section id="node">
+<h2>想给小工具加功能？</h2>
+<p>先把现有文件发给 AI。项目需要安装工具才能运行时，再让它带你装 Node.js。</p>
+<div class="template">
+<p id="upgrade">请给我的分账工具加上历史账单、按月统计和导出表格。先看现有文件，能继续双击打开就保留这种用法。如果需要 Node.js，请先问我用什么电脑，再一步步告诉我去哪里下载、点什么、怎么打开项目。最后教我关机后怎么重新打开它。</p>
+<button type="button" data-copy="upgrade">复制提示词</button> <span role="status"></span>
+</div>
+</section>
+<section id="deploy">
+<h2>怎么发个网址给朋友用？</h2>
+<p>把网页发布成别人能打开的网址，叫<strong>部署</strong>。静态网页推荐免费的 GitHub Pages。具体发布方法可以跟着 AI 自学。</p>
+<div class="template">
+<p id="publish">我没部署过网站。请看看我的项目，判断能不能用免费的 GitHub Pages 发布。告诉我哪些文件会公开、哪些功能需要后端，再给我官方入门链接和一个练习，让我自己试着发布。</p>
+<button type="button" data-copy="publish">复制提示词</button> <span role="status"></span>
+</div>
+<details><summary>国内的朋友打不开怎么办？<svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
+<p>有自己的域名，可以尝试接入 Cloudflare。免费服务无法保证中国大陆稳定直连。</p>
+<div class="template">
+<p id="domain">我的网站在国内打开很慢。请帮我判断是否适合用 Cloudflare，说明需要哪些条件，给我官方教程和验证访问效果的方法。</p>
+<button type="button" data-copy="domain">复制提示词</button> <span role="status"></span>
+</div>
+</details>
+</section>
+<section id="database">
+<h2>什么时候需要自学后端和数据库？</h2>
+<p>自己算一笔账，一个 HTML 文件就够了。如果要<strong>登录账号、跨设备同步、多人共享账本</strong>，就要了解后端和数据库。</p>
+<p>简单说，数据库保存账单，后端判断谁能看、谁能改。GitHub Pages 只能托管静态网页。涉及这些功能，需要根据自己的项目另外学习。</p>
+<div class="template">
+<p id="sync">我是零基础，想让分账工具支持多人记账。请用这个例子讲清楚网页、后端和数据库各做什么，列出我需要自学的内容，按顺序给我入门资料和小练习。先从第一项开始，等我做完再继续。</p>
+<button type="button" data-copy="sync">复制提示词</button> <span role="status"></span>
+</div>
 </section>
 <section id="desktop">
-<h2>Web 客户端</h2>
-<p>用 Electron 或 Tauri 把网页界面装进桌面窗口。适合已有网页、想复用代码，又需要系统托盘或本地文件操作的项目。</p>
+<h2>做客户端，先选一个系统</h2>
+<div class="template">
+<p id="package-app">我想把这个工具装到【Windows、macOS、Linux 或 Android，选一个】上。请先问我设备和系统版本，再带我生成安装包。每次只说一步，告诉我在哪操作、成功后会看到什么。最后教我怎么安装、打开和卸载。</p>
+<button type="button" data-copy="package-app">复制提示词</button> <span role="status"></span>
+</div>
+<details>
+<summary>Windows、macOS、Linux 和 Android 怎么装？<svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary>
+<dl>
+<dt>Windows</dt><dd>打包成 EXE 或 MSI 安装包，在目标电脑上安装，检查能否从开始菜单启动。</dd>
+<dt>macOS</dt><dd>常见做法是打开 DMG，把应用拖进「应用程序」。对外发布时再学签名和公证。</dd>
+<dt>Linux</dt><dd>先告诉 AI 发行版和处理器架构。Ubuntu 常用 DEB，也可以给 AppImage 添加执行权限后运行。</dd>
+<dt>Android</dt><dd>先用 Android Studio 在模拟器或真机上运行，再生成 APK 安装测试。</dd>
+</dl>
+</details>
 </section>
 <section id="native">
-<h2>原生客户端</h2>
-<p>直接用目标平台的开发工具和系统接口。比如用 SwiftUI 做 iPhone 应用，用 Kotlin 做安卓应用。适合需要系统组件或设备能力的项目，多平台要分别适配。</p>
+<h2>什么时候考虑原生开发？</h2>
+<p>如果最想做的是安卓桌面记账组件，可以直接学 Kotlin 和 Android 的组件接口。只想把已有网页做成电脑应用，先试 Web 打包方案。</p>
 </section>
 <section id="brief">
-<h2>把需求发给 AI</h2>
+<h2>让 AI 一步步带你做</h2>
 <div class="template">
-<p id="brief-text">我想做一个【记账工具】，给【自己】在【手机和电脑】上用。第一版只要【新增收支、按月统计、导出表格】。
+<p id="brief-text">我是新手，用的是【系统和版本】，想做【工具名称】，最重要的功能是【具体需求】，给【谁】在【哪些设备】上用。
 
-请从 Web 网页、Web 客户端、原生客户端中推荐一种，说明理由和数据存在哪里。先做能运行的最小版本，用两笔示例数据验证统计结果，再告诉我怎么预览。</p>
+先帮我选网页或客户端，解释原因。能用单个 HTML 完成就优先用它。如果需要 Node.js，请教我安装、启动和预览。如果做客户端，请带我在目标系统上打包、安装并运行。
+
+每次只教一步，告诉我在哪里操作、成功后会看到什么。等我反馈结果再继续。</p>
 <button type="button" data-copy="brief-text">复制提示词</button> <span role="status"></span>
 </div>
 </section>
