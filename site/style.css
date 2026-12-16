@@ -2,6 +2,7 @@
 :root {
   color-scheme:light;
   scroll-padding-top:95px;
+  --bar-height:74px;
   --page:light-dark(#fff,#10131b);
   --surface:light-dark(#fff,#191e2a);
   --panel:light-dark(#f6f7fa,#1b2231);
@@ -20,7 +21,7 @@ a:hover {text-decoration:underline}
 svg {width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header {position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
 .bar,.links {display:flex;align-items:center;justify-content:space-between}
-.bar {height:74px;font-size:14px}
+.bar {height:var(--bar-height);font-size:14px}
 .brand {color:var(--ink);font-size:19px;gap:11px}
 i {display:grid;place-items:center;border-radius:12px;width:40px;height:40px;color:white;background:var(--button)}
 .actions a {color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:6px 16px}
@@ -65,10 +66,10 @@ dt {font-weight:bold}
 article {margin-top:22px}
 }
 @media(max-width:700px){
-.bar {height:102px;font-size:12px;flex-wrap:wrap}
+.bar {font-size:12px;flex-wrap:wrap}
 .brand {font-size:16px}
 .brand i {height:33px;width:33px}
-:root {scroll-padding-top:118px}
+:root {--bar-height:102px;scroll-padding-top:118px}
 .hero {padding:28px 20px}
 .art {display:none}
 .hero p {font-size:14px}
@@ -160,7 +161,7 @@ section+section {scroll-margin-top:-20px}
 .directory {padding:26px 0 48px}
 .directory h1 {font-size:clamp(24px,4vw,38px);margin:18px 0 24px}
 .filters {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.filters input,.filters select {font:inherit;color:var(--ink);background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.filters input,#category {font:inherit;color:var(--ink);background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:10px}
 .filters input {width:min(100%,420px)}
 #count {color:var(--muted);margin-left:auto}
 .integration-list {margin:16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -171,7 +172,7 @@ section+section {scroll-margin-top:-20px}
 .integration-list tbody tr:hover {background:var(--panel)}
 .integration-list td {color:var(--text)}
 .integration-list td:nth-child(2) {color:var(--accent);font-weight:600}
-.directory th:last-child {width:38%}
+.directory thead th:last-child {width:38%}
 .directory-link {padding:3px 0 8px}
 @media(max-width:700px){
   .integration-list table {table-layout:fixed;font-size:13px}
@@ -202,3 +203,90 @@ section+section {scroll-margin-top:-20px}
 #proxy-config {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;min-height:5.4em}
 #websocket button:disabled {opacity:.5;cursor:default}
 #websocket #port-error {color:light-dark(#b32020,#ffacab);margin:6px 0}
+
+.directory .filters {
+  position:sticky;
+  top:calc(var(--bar-height) + 1px);
+  z-index:4;
+  padding:12px 0;
+  background:var(--page);
+  box-shadow:0 1px var(--line);
+}
+.directory .filters input {flex:1;min-width:0;max-width:500px}
+.filters input::placeholder {color:var(--muted)}
+.category-picker {position:relative}
+#category {display:flex;align-items:center;justify-content:space-between;gap:10px;width:218px}
+#category span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#category[aria-expanded=true],#category:hover,.filters input:focus {
+  border-color:var(--accent);
+  outline:0;
+  box-shadow:0 0 0 3px light-dark(#3156ce12,#a2baff20);
+}
+#category[aria-expanded=true] svg {transform:rotate(180deg)}
+#categories {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  width:min(286px,89vw);
+  max-height:min(420px,var(--available,420px),calc(100dvh - var(--bar-height) - 112px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  box-shadow:0 14px 42px light-dark(#16234526,#0008);
+  scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent;
+}
+#categories [role=option] {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  color:var(--ink);
+  font-size:15px;
+}
+#categories small {margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+#categories [role=option]:hover {background:var(--panel)}
+#categories [role=option]:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+#categories [aria-selected=true] {background:light-dark(#edf2ff,#28385a);color:var(--accent);font-weight:bold}
+#categories [aria-selected=true]::before {content:"✓"}
+.software-name,.software-name:hover {font:inherit;text-align:left;background:transparent;color:var(--ink);padding:0;border-radius:2px}
+.software-name:hover {color:var(--accent);text-decoration:underline}
+.software-name::after {content:" ›";color:var(--accent)}
+#software-detail {
+  width:min(610px,94vw);
+  max-height:88dvh;
+  background:var(--surface);
+  color:var(--ink);
+  padding:clamp(16px,4vw,30px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overscroll-behavior:contain;
+  overflow-wrap:anywhere;
+}
+#software-detail::backdrop {background:#101a306e}
+#software-detail form {float:right}
+#software-detail form button {display:grid;background:var(--panel);color:var(--ink);padding:9px}
+#detail-group {color:var(--accent);font-weight:bold}
+#detail-name {margin:4px 40px 8px 0}
+#detail-fields {margin:14px 0;font-size:15px;grid-template-columns:25% 1fr}
+#detail-fields dt,#detail-fields dd {padding:8px 0;border-top:1px solid var(--line)}
+#software-detail .template {margin-top:16px;font-size:14px}
+body:has(dialog[open]) {overflow:hidden}
+@media(max-width:700px){
+  .directory .filters {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0}
+  .directory .filters input {grid-column:1/-1;width:100%;max-width:none}
+  #category,.directory .filters input {padding:6px 10px}
+  #category {width:100%;font-size:15px}
+  .category-picker {min-width:0}
+  #categories {left:0;right:auto;max-height:min(360px,calc(100dvh - var(--bar-height) - 136px))}
+  #count {font-size:13px}
+}
+@media(max-height:480px){
+  #categories {max-height:45dvh}
+  .directory .filters {top:0;z-index:6}
+}

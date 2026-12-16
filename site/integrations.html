@@ -8,8 +8,8 @@
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
 <meta name="color-scheme" content="light dark">
 <script src="theme.js?v=2"></script>
-<link rel="stylesheet" href="style.css?v=16">
-<script src="integrations.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script src="integrations.js?v=7" defer></script>
 <script src="guide.js?v=10" defer></script>
 </head>
 <body id="top">
@@ -32,9 +32,15 @@
 <div class="directory">
 <a href="software.html?section=direct">← 返回控制软件</a>
 <h1>常用软件接入方式大全</h1>
+<p>点击软件名称，查看适用平台、接入难度、官方资料和专用提示词。</p>
 <div class="filters">
 <input type="search" id="search" aria-label="搜索软件、接口或技术栈" placeholder="搜索软件、分类、接口或技术栈">
-<select id="category" aria-label="软件分类"><option value="">全部分类</option></select>
+<div class="category-picker">
+<button type="button" id="category" aria-haspopup="listbox" aria-controls="categories" aria-expanded="false" disabled>
+<span>全部分类</span><svg aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
+</button>
+<div id="categories" role="listbox" aria-label="软件分类" hidden></div>
+</div>
 <span id="count" role="status"></span>
 </div>
 <div class="integration-list">
@@ -46,4 +52,16 @@
 <p id="empty" hidden>没找到匹配项，请换个关键词或选择全部分类。</p>
 
 </div>
-</main></body></html>
+</main>
+<dialog id="software-detail" aria-labelledby="detail-name">
+<form method="dialog"><button aria-label="关闭详情"><svg aria-hidden="true"><use href="icons.svg#x"/></svg></button></form>
+<small id="detail-group"></small>
+<h2 id="detail-name"></h2>
+<dl id="detail-fields"></dl>
+<a id="detail-doc" target="_blank" rel="noopener">官方资料 ↗</a>
+<div class="template">
+<p id="detail-prompt"></p>
+<button type="button" data-copy="detail-prompt">复制接入提示词</button> <span role="status"></span>
+</div>
+</dialog>
+</body></html>

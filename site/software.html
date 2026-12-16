@@ -8,8 +8,8 @@
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
 <meta name="color-scheme" content="light dark">
 <script src="theme.js?v=2"></script>
-<link rel="stylesheet" href="style.css?v=16">
-<script src="integrations.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script src="integrations.js?v=7" defer></script>
 <script src="guide.js?v=10" defer></script>
 </head>
 <body id="top">
@@ -127,4 +127,16 @@ uvx mcp-for-blender install-addon</pre>
 </details>
 </section>
 </article>
-</main></body></html>
+</main>
+<dialog id="software-detail" aria-labelledby="detail-name">
+<form method="dialog"><button aria-label="关闭详情"><svg aria-hidden="true"><use href="icons.svg#x"/></svg></button></form>
+<small id="detail-group"></small>
+<h2 id="detail-name"></h2>
+<dl id="detail-fields"></dl>
+<a id="detail-doc" target="_blank" rel="noopener">官方资料 ↗</a>
+<div class="template">
+<p id="detail-prompt"></p>
+<button type="button" data-copy="detail-prompt">复制接入提示词</button> <span role="status"></span>
+</div>
+</dialog>
+</body></html>
