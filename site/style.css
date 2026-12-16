@@ -195,3 +195,10 @@ section+section {scroll-margin-top:-20px}
 .skill-box button:disabled {opacity:.55}
 #skill-status:not(:empty),#skill-text {width:100%}
 #skill-status:empty {display:none}
+
+#websocket h3 {font-size:18px;line-height:1.5;margin:22px 0 8px}
+#websocket code {overflow-wrap:anywhere}
+#proxy-port {width:86px;padding:5px 9px;margin:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--page);color:var(--ink);font:inherit}
+#proxy-config {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;min-height:5.4em}
+#websocket button:disabled {opacity:.5;cursor:default}
+#websocket #port-error {color:light-dark(#b32020,#ffacab);margin:6px 0}

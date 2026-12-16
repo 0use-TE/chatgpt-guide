@@ -1,3 +1,26 @@
+const proxyPort = document.querySelector("#proxy-port");
+if (proxyPort) {
+  const output = document.querySelector("#proxy-config");
+  const copyButton = document.querySelector('[data-copy="proxy-config"]');
+  const error = document.querySelector("#port-error");
+  function updateProxyConfig() {
+    const value = proxyPort.value.trim();
+    const port = Number(value);
+    const valid = /^[0-9]{1,5}$/.test(value) && port >= 1 && port <= 65535;
+    proxyPort.setAttribute("aria-invalid", String(!valid));
+    error.hidden = valid;
+    copyButton.disabled = !valid;
+    copyButton.nextElementSibling.textContent = "";
+    output.textContent = valid ? [
+      'HTTP_PROXY="http://127.0.0.1:' + port + '"',
+      'HTTPS_PROXY="http://127.0.0.1:' + port + '"',
+      'NO_PROXY="localhost,127.0.0.1,::1"'
+    ].join("\n") : "";
+  }
+  proxyPort.addEventListener("input", updateProxyConfig);
+  updateProxyConfig();
+}
+
 const sections = [...document.querySelectorAll("article section[id]")];
 const notice = document.createElement("div");
 notice.className = "copy-notice";

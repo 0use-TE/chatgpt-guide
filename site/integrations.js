@@ -62,7 +62,10 @@ async function loadSkill() {
   const aliases = new Map([
     ["博图", "博途"], ["西门子plc", "博途"], ["嘉立创eda", "嘉立创"],
     ["sw", "solidworks"], ["ad", "altiumdesigner"], ["ug", "siemensnx"],
-    ["proe", "creo"], ["ps", "photoshop"]
+    ["proe", "creo"], ["ps", "photoshop"], ["pr", "premierepro"],
+    ["ae", "aftereffects"], ["c4d", "cinema4d"], ["lr", "lightroom"],
+    ["ppt", "powerpoint"], ["企微", "企业微信"],
+    ["油管", "youtube"], ["谷歌", "google"]
   ]);
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[\s·()_-]/g, "");
   const searchable = integrations.map(row => row.map(normalize).join(" "));
@@ -82,7 +85,8 @@ async function loadSkill() {
 
   if (category) {
     for (const name of groups) {
-      category.add(new Option(name, name));
+      const count = integrations.filter(entry => entry[0] === name).length;
+      category.add(new Option(name + "（" + count + "）", name));
     }
     category.addEventListener("change", filterIntegrations);
   }

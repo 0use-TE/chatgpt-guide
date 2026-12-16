@@ -116,3 +116,103 @@ description: 用户想让 AI 操作本机软件、连接编辑器或选择自动
 | 机器人与控制 | MuJoCo | Python API | Python / MJCF | 用 MjModel.from_xml_path 加载本地模型，创建 MjData 后通过 mj_step 推进仿真。 |
 | 电气与电力 | EPLAN Electric P8 | ExecuteScript | C# / VB.NET | 在支持脚本的版本中，通过 ExecuteScript 调用含启动入口的脚本，访问当前项目。 |
 | 测绘与 GIS | GDAL | 命令行 / Python API | Shell / Python | 用 gdalinfo 读取栅格数据的坐标系、分辨率和波段，也可从 osgeo 导入 gdal。 |
+| 办公协作 | WPS Office | WPS 加载项 | JavaScript | 在桌面版加载项中按当前组件调用 Application 对象，先读取活动文档名称。 |
+| 办公协作 | 腾讯文档 | 开放平台 API | HTTP / JSON | 确认企业已开放对应文档能力，授权应用后按文档 ID 读取表格或文件信息。 |
+| 办公协作 | 飞书多维表格 | 飞书开放平台 | REST / SDK | 为应用开通多维表格权限并共享目标表，用 app_token 和 table_id 查询记录。 |
+| 办公协作 | 钉钉 | 钉钉开放平台 | HTTP / SDK | 创建企业应用并申请所需权限，用授权身份查询待办或日程。 |
+| 办公协作 | 企业微信 | 自建应用 API | HTTPS / JSON | 在应用可见范围内，使用通讯录接口读取授权部门列表。 |
+| 办公协作 | LibreOffice | UNO 桥接 | Python / Java | 用自带的宏环境访问当前文档，外部进程可通过本机 UNO 连接运行中的实例。 |
+| 办公协作 | ONLYOFFICE | 编辑器宏 | JavaScript | 从插件菜单打开宏编辑器，用 Api 对象访问当前工作表或文档。 |
+| 办公协作 | Google 文档 | Docs API | REST / OAuth | 授权后传入 documentId，用 documents.get 读取正文结构。 |
+| 办公协作 | Google 幻灯片 | Slides API | REST / OAuth | 通过 presentations.get 读取幻灯片与页面元素。 |
+| 办公协作 | Google 表单 | Forms API | REST / OAuth | 用表单 ID 获取题目结构。读取答卷需要相应权限。 |
+| 团队沟通 | Slack | Web API | HTTP / SDK | 安装工作区应用，用获授权的令牌调用 conversations.list 查看可访问的频道。 |
+| 团队沟通 | Microsoft Teams | Microsoft Graph | REST / OAuth | 按组织授权读取当前用户加入的团队及频道。 |
+| 团队沟通 | Telegram | Bot API | HTTPS / JSON | 用机器人身份调用 getMe 检查连接，处理机器人实际收到的更新。 |
+| 团队沟通 | Discord | Bot API | REST / Gateway | 将机器人添加到指定服务器，按频道权限获取数据，需要实时事件时连接 Gateway。 |
+| 邮件与日程 | Gmail | Gmail API | OAuth / REST | 授权只读范围后，通过 users.messages.list 获取匹配邮件 ID。 |
+| 邮件与日程 | Outlook | Microsoft Graph | OAuth / REST | 登录后通过 /me/messages 读取邮箱，日历使用 /me/events 和日历权限。 |
+| 邮件与日程 | Google 日历 | Calendar API | OAuth / REST | 先列出可见日历，再用日历 ID 与时间范围查询日程。 |
+| 网盘与文件 | Google Drive | Drive API | REST / OAuth | 按授权范围调用 files.list 查询文件，使用文件 ID 获取内容。 |
+| 网盘与文件 | OneDrive | Microsoft Graph | REST / OAuth | 通过 /me/drive/root/children 查看个人网盘根目录。 |
+| 网盘与文件 | Dropbox | Dropbox API | HTTP / SDK | 在授权的应用目录或网盘范围调用 files/list_folder，按游标翻页。 |
+| 网盘与文件 | Box | Content API | REST / OAuth | 按文件夹 ID 列出条目，访问范围受应用和协作者权限限制。 |
+| 网盘与文件 | Nextcloud | WebDAV | HTTP / Python | 复制个人设置中的 WebDAV 地址，用 PROPFIND 查看目录。 |
+| 知识与项目 | Notion | Notion API | REST / SDK | 将集成添加到目标页面，按页面 ID 分页读取子区块。 |
+| 知识与项目 | Obsidian | 本地仓库 / 插件 API | Markdown / TypeScript | 可直接读取已授权的笔记文件夹。操作当前编辑器时通过社区插件 API 访问 workspace。 |
+| 知识与项目 | Jira Cloud | REST API | HTTP / OAuth | 在授权站点用工单编号查询详情，批量筛选使用 JQL。 |
+| 知识与项目 | Confluence Cloud | REST API v2 | HTTP / OAuth | 获取空间和页面 ID 后按所需格式读取页面正文。 |
+| 知识与项目 | Trello | REST API | HTTP / JSON | 按看板 ID 查询列表、卡片及到期信息。 |
+| 知识与项目 | Asana | REST API | OAuth / SDK | 获取工作区与项目标识，再分页读取任务和负责人。 |
+| 知识与项目 | Linear | GraphQL API | GraphQL / OAuth | 按团队和项目查询 issue，明确选择所需字段。 |
+| 知识与项目 | Todoist | 开发者 API | REST / SDK | 用授权账号列出项目，再按项目筛选待办事项。 |
+| 知识与项目 | Airtable | Web API | REST / JSON | 指定有权访问的 Base 和数据表，按视图读取记录。 |
+| 平面设计 | Adobe Illustrator | 脚本菜单 | ExtendScript / JSX | 从文件菜单运行 JSX，用 app.activeDocument 读取画板和图层。 |
+| 平面设计 | Adobe InDesign | UXP 脚本 | JavaScript / IDJS | 在支持 UXP 的版本中通过脚本面板运行 .idjs 文件，访问活动排版文档。 |
+| 平面设计 | Lightroom Classic | 插件 SDK | Lua | 通过插件管理器加载 .lrplugin，用 LrApplication 获取当前目录。 |
+| 平面设计 | Inkscape | 命令行 | SVG / CLI | 用 inkscape 和 --export-filename 导出 SVG，批量操作可使用 actions。 |
+| 平面设计 | GIMP 3 | 插件 API | Python / GObject | 将插件放在用户插件目录，通过 Gimp 3 的过程数据库调用图像操作。 |
+| 平面设计 | Krita | Python 插件 | Python / PyQt | 启用 Python 插件或 Scripter，通过 Krita.instance() 获取当前画布。 |
+| 平面设计 | ImageMagick | magick 命令行 | Shell / Python | 向 magick 传入源文件、处理参数与新文件路径，适合批量转换。 |
+| 视频与直播 | Premiere Pro | UXP 插件 | JavaScript | 使用支持 UXP 的版本，在插件中加载 premierepro 模块，访问当前项目和序列。 |
+| 视频与直播 | After Effects | 脚本 / aerender | ExtendScript / JSX | 在脚本菜单运行 JSX 访问合成。已有工程批量渲染可调用 aerender。 |
+| 视频与直播 | Final Cut Pro | FCPXML 文件交换 | XML / Python | 从时间线导出 FCPXML，程序处理后导入新项目，注意文件格式版本。 |
+| 视频与直播 | OBS Studio | obs-websocket | WebSocket / JSON | 在工具菜单启用 WebSocket 服务，完成连接认证后调用 GetSceneList。 |
+| 视频与直播 | FFmpeg | ffmpeg / ffprobe | 命令行 / Python | 用 ffprobe 读取媒体流信息，再按时间范围和编码参数调用 ffmpeg。 |
+| 视频与直播 | HandBrake | HandBrakeCLI | CLI / Shell | 安装命令行版，指定输入、输出和转码预设，读取任务进度。 |
+| 视频与直播 | Manim Community | 场景脚本 / CLI | Python | 编写 Scene 子类，用 manim 命令指定脚本和场景名生成教学动画。 |
+| 音乐与音频 | REAPER | ReaScript | Lua / EEL2 / Python | 从动作列表加载脚本，调用 ReaScript API 访问当前工程轨道。 |
+| 音乐与音频 | Audacity | mod-script-pipe | Python / 本地管道 | 在支持该模块的版本中启用脚本管道并重启，通过本地管道发送编辑命令。 |
+| 音乐与音频 | Spotify | Web API | REST / OAuth | 在开发者应用允许的范围内读取歌曲和播放列表，播放控制取决于账号及设备。 |
+| 设计与建模 | Cinema 4D | Python SDK | Python / c4d | 在脚本管理器中运行 Python，通过当前文档获取对象层级。 |
+| 设计与建模 | Houdini | HOM / hython | Python / hou | 在 Python Shell 内访问当前节点。无界面处理可使用 hython。 |
+| 设计与建模 | Autodesk Maya | Script Editor | Python / maya.cmds | 在 Python 标签页中调用 cmds.ls() 检查当前场景对象。 |
+| 设计与建模 | 3ds Max | pymxs / MAXScript | Python / MAXScript | 通过内置解释器的 pymxs.runtime 访问当前场景。 |
+| 设计与建模 | Grasshopper | 脚本组件 | Python / C# | 在 Rhino 的 Grasshopper 定义里插入脚本组件，通过输入输出端口连接几何数据。 |
+| 设计与建模 | Godot | 编辑器插件 / CLI | GDScript | 在编辑器里用 EditorPlugin 操作场景，批处理可通过 --headless 运行脚本。 |
+| 设计与建模 | Unreal Engine（UE） | Python Editor Script Plugin | Python / unreal | 在编辑器启用 Python 插件后，用 unreal 模块读取资源目录，适用于编辑器自动化。 |
+| 学术与写作 | Zotero | Web API v3 | HTTP / JSON | 按个人或群组文库 ID 读取已同步条目，私有文库须授权。 |
+| 学术与写作 | Anki | 文本导入 | TSV / CSV | 生成结构化卡片文件，在桌面端导入并匹配笔记类型、字段及标签。 |
+| 学术与写作 | Calibre | ebook-convert | CLI / Python | 指定电子书源文件与目标文件，按输出扩展名选择转换格式。 |
+| 学术与写作 | Pandoc | 命令行 / Lua 过滤器 | Markdown / Lua | 用 pandoc 转换论文和报告，配合 --citeproc 处理引用。 |
+| 学术与写作 | Quarto | quarto render | Markdown / R / Python | 对 .qmd 文件执行渲染，包含计算代码时配置匹配的运行环境。 |
+| 学术与写作 | Typst | typst compile | Typst / CLI | 向编译器传入 .typ 源文件，生成 PDF，修改期间可用 watch 预览。 |
+| 学术与写作 | LaTeX | latexmk | TeX / Shell | 配置 TeX 发行版后用 latexmk 构建主文件，按项目选择排版引擎。 |
+| 教学与课程 | Moodle | Web Services | REST / Token | 由站点管理员启用外部服务，使用获准的函数读取课程信息。 |
+| 教学与课程 | Google Classroom | Classroom API | REST / OAuth | 在师生账号授权范围内列出课程和课业。 |
+| 教学与课程 | Canvas LMS | REST API | HTTP / OAuth | 连接学校的 Canvas 域名，按课程 ID 获取作业列表。 |
+| 统计与商业分析 | IBM SPSS Statistics | 命令语法 / Python 扩展 | SPSS Syntax / Python | 运行 .sps 文件，或在配置好的 Python 集成环境用 spss.Submit 提交语法。 |
+| 统计与商业分析 | Stata | do 文件 / 批处理 | Stata / CLI | 在当前会话用 do 执行脚本，也可按操作系统使用批处理并查看日志。 |
+| 统计与商业分析 | SAS | SASPy | Python / SAS | 配置可用的 SAS 计算环境，创建 SASsession 后提交分析代码。 |
+| 统计与商业分析 | GraphPad Prism | Prism 脚本 | Prism Script | 先建分析模板，再用 Prism 脚本导入数据和导出图表。 |
+| 统计与商业分析 | Tableau Cloud / Server | REST API | HTTP / Python | 登录站点后按项目查询工作簿和数据源。桌面版文件另行处理。 |
+| 统计与商业分析 | Power BI 服务 | Power BI REST API | OAuth / HTTP | 通过授权的工作区 ID 获取报表和语义模型清单。 |
+| 统计与商业分析 | Power BI Desktop | 外部工具接口 | Tabular Object Model / .NET | 从外部工具菜单获取当前本地模型的服务器和数据库参数，再读取模型元数据。 |
+| 统计与商业分析 | 阿里云 Quick BI | OpenAPI | SDK / HTTP | 在支持 OpenAPI 的版本中，按工作空间权限获取数据集和仪表板信息。 |
+| 财务与企业管理 | 金蝶云星空 | WebAPI | HTTP / .NET | 先确认账套、数据中心和授权应用，在 API 测试平台查目标单据的表单标识。 |
+| 财务与企业管理 | QuickBooks Online | Accounting API | OAuth 2.0 / REST | 连接获授权的企业账套，按公司标识查询发票与客户资料。 |
+| 财务与企业管理 | Xero | Accounting API | OAuth 2.0 / SDK | 选择已授权的租户，用租户标识查询发票和科目。 |
+| 财务与企业管理 | ERPNext | Frappe REST API | HTTP / JSON | 通过站点的 /api/resource 接口按 DocType 查询业务单据。 |
+| 财务与企业管理 | Odoo 19 | 外部 JSON-2 API | HTTP / JSON | 确认部署与套餐开放外部 API，再按数据库文档调用目标模型的方法。 |
+| 财务与企业管理 | Stripe | 开发者 API | REST / SDK | 在测试环境用受限凭据查询示例账单，核对对象和币种。 |
+| 电商与内容运营 | Salesforce | REST API / SOQL | OAuth / SQL 类查询 | 连接授权组织，用 SOQL 查询当前用户可见的客户和商机。 |
+| 电商与内容运营 | HubSpot | CRM API | REST / OAuth | 使用授权应用按对象类型查询联系人、公司和交易。 |
+| 电商与内容运营 | WordPress | REST API | HTTP / JSON | 通过 /wp-json/wp/v2/posts 获取公开文章。管理草稿需要编辑权限。 |
+| 电商与内容运营 | Shopify | GraphQL Admin API | GraphQL / HTTPS | 在店铺中授权应用，选用受支持的 API 版本和商品读取权限。 |
+| 电商与内容运营 | WooCommerce | REST API | HTTPS / JSON | 在店铺后台创建只读接口凭据，通过 wc/v3 查询商品和订单。 |
+| 电商与内容运营 | YouTube | Data API v3 | HTTP / OAuth | 公开元数据可用项目 API 密钥查询，读取个人数据需用户授权。 |
+| 测绘与 GIS | 高德地图 | Web 服务 API | HTTPS / JSON | 启用 Web 服务类型的 Key，调用地理编码接口查询地点坐标。 |
+| 测绘与 GIS | 百度地图 | 地理编码 API | HTTPS / JSON | 用获授权的服务端 AK 提交地址，核对返回坐标系。 |
+| 系统与设备 | Firefox | WebExtensions | JavaScript | 加载扩展并声明必要的页面权限，通过 browser.tabs 和内容脚本与页面交互。 |
+| 系统与设备 | macOS 快捷指令 | shortcuts CLI | Shell / 快捷指令 | 用 shortcuts list 查看已配置的快捷指令，再按名称运行。 |
+| 系统与设备 | Power Automate Desktop | 桌面流 | 低代码 / UI 自动化 | 用流程设计器录入控件和动作，从控制台执行桌面流。外部触发需核对许可。 |
+| 计算机与开发 | GitHub | GitHub CLI | gh / REST | 登录后用 gh repo view 确认仓库，按需读取议题和工作流状态。 |
+| 计算机与开发 | GitLab | GitLab CLI | glab / REST | 配置实例并登录，使用 glab 查看项目和合并请求。 |
+| 计算机与开发 | n8n | 公共 API | REST / JSON | 在支持公共 API 的实例中配置 API Key，按权限列出工作流和执行记录。 |
+| 计算机与开发 | Django | manage.py | Python | 激活项目虚拟环境，通过 manage.py check 检查配置，或编写自定义管理命令。 |
+| 计算机与开发 | Kubernetes | kubectl | CLI / YAML | 先用 kubectl config current-context 确认集群，再按命名空间查询资源。 |
+| 计算机与开发 | Grafana | HTTP API | REST / JSON | 用只读服务账号查询获授权的仪表盘并获取配置。 |
+| 计算机与开发 | DolphinDB | Python API | Python / DolphinDB 脚本 | 创建 session 并连接获授权的数据库节点，通过 run 提交查询。 |
+| 统计与商业分析 | Google Analytics 4 | Data API | REST / SDK | 获得媒体资源读取权限后，通过 runReport 指定日期、维度和指标。 |
+| 办公协作 | 飞书云文档 | Docx API | REST / SDK | 授权应用访问文档，使用文档 ID 读取块列表和正文。 |
+| 知识与项目 | OneNote | Microsoft Graph | REST / OAuth | 以用户身份访问笔记本和分区，按页面 ID 读取笔记内容。 |
