@@ -117,3 +117,17 @@ section+section {scroll-margin-top:-20px}
 
 #blender h2 {font-size:clamp(17px,2vw,22px);margin:0}
 #blender > details > summary {gap:14px}
+
+.tutorials {display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tutorials a {padding:14px 4px 11px;color:#536078;border-bottom:3px solid transparent}
+.tutorials a[aria-current],.tutorials a:hover {color:var(--accent);border-color:currentColor;text-decoration:none}
+.tutorials + .hero {margin-top:18px}
+#brief-text {white-space:pre-line;margin:0 0 18px;color:var(--ink)}
+@media(max-width:700px){
+  .tutorials {justify-content:center;gap:32px;font-size:15px}
+  .tutorials a {padding:9px 6px 7px}
+}
+
+.section-link {display:inline-flex;vertical-align:middle;justify-content:center;margin-left:6px;width:32px;height:32px;border-radius:8px;color:#77849a;font-size:15px}
+.section-link:hover,.section-link:focus-visible {background:#edf2ff;color:var(--accent)}
+.copy-notice:not(:empty) {position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:white;border-radius:12px;padding:9px 18px;white-space:nowrap;pointer-events:none}

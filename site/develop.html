@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 开发软件 · GPT 使用手册</title>
+<meta name="description" content="用记账工具对比网页、Web 客户端和原生客户端，选择适合自己的开发方式。">
+<link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+<link rel="stylesheet" href="style.css?v=11">
+<script src="guide.js?v=9" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><i><svg aria-hidden="true"><use href="icons.svg#book-open"/></svg></i>GPT 使用手册</a>
+<div class="tabs" role="navigation" aria-label="主导航"><a href="./"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>会员指南</a><a aria-current="page" href="software.html"><svg aria-hidden="true"><use href="icons.svg#monitor"/></svg>使用教程</a></div>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT<svg aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+</div></header>
+<main class="wrap">
+<nav class="tutorials" aria-label="教程分类">
+<a href="software.html">控制软件</a>
+<a href="develop.html" aria-current="page">开发软件</a>
+</nav>
+<div class="hero">
+<h1>如何用 AI 开发软件？</h1>
+<p>先想清楚谁会用、在哪用、需不需要安装。</p>
+<a class="jump" href="?section=brief">复制开发需求模板 ↓</a>
+<div class="art" aria-hidden="true"><b></b><b></b><b><em>✳</em></b></div>
+</div>
+<article>
+<section id="types">
+<h2>同样做一个记账工具，选哪种？</h2>
+<div class="methods">
+<a href="?section=web"><span>发个链接就能用</span><b>Web 网页</b><p>朋友用手机打开网址，随手记一笔。</p></a>
+<a href="?section=desktop"><span>装到电脑上</span><b>Web 客户端</b><p>用网页技术做界面，打包成桌面应用，导入本地账单。</p></a>
+<a href="?section=native"><span>深度接入系统</span><b>原生客户端</b><p>做一个手机桌面小组件，点一下就能记账。</p></a>
+</div>
+</section>
+<section id="web">
+<h2>Web 网页</h2>
+<p>用浏览器打开，更新时只需重新发布网站。适合表单、查询工具和管理后台。第一次做软件，建议先用网页验证想法。</p>
+</section>
+<section id="desktop">
+<h2>Web 客户端</h2>
+<p>用 Electron 或 Tauri 把网页界面装进桌面窗口。适合已有网页、想复用代码，又需要系统托盘或本地文件操作的项目。</p>
+</section>
+<section id="native">
+<h2>原生客户端</h2>
+<p>直接用目标平台的开发工具和系统接口。比如用 SwiftUI 做 iPhone 应用，用 Kotlin 做安卓应用。适合需要系统组件或设备能力的项目，多平台要分别适配。</p>
+</section>
+<section id="brief">
+<h2>把需求发给 AI</h2>
+<div class="template">
+<p id="brief-text">我想做一个【记账工具】，给【自己】在【手机和电脑】上用。第一版只要【新增收支、按月统计、导出表格】。
+
+请从 Web 网页、Web 客户端、原生客户端中推荐一种，说明理由和数据存在哪里。先做能运行的最小版本，用两笔示例数据验证统计结果，再告诉我怎么预览。</p>
+<button type="button" data-copy="brief-text">复制提示词</button> <span role="status"></span>
+</div>
+</section>
+</article>
+</main></body></html>
